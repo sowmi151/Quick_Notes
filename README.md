@@ -1,76 +1,164 @@
-# My Little Notes ♡ (Quick Note Application)
+# My Little Notes ♡
 
-A pastel diary-style note-taking web app: write a note, save it, and see all your notes, newest first.
+**Quick Note Application**
+
+My Little Notes is a simple note-taking website. You can write notes, save them, view them, and delete them whenever you want.
+
+It has two cute designs: Girl Theme 🎀 and Boy Theme 🏎️.
 
 ## Features
-- Save notes without reloading the page
-- Newest notes first, with date and time
-- Empty and space-only notes are rejected (browser and server)
-- Notes stay saved after a server restart
-- Success, error and "no notes yet" messages
-- Two themes (Girl: pastel diary, Boy: racing game), remembered with localStorage
-- Delete a note, with a confirmation step
-- Works on laptop and mobile screens
 
-## Technologies
-Python, Flask, SQLite, HTML, CSS, JavaScript (`fetch()`)
+- Write and save notes easily.
+- View all your saved notes.
+- Show the newest notes first.
+- Display the date and time of each note.
+- Prevent users from saving empty notes.
+- Keep notes saved even after restarting the server.
+- Delete notes with a confirmation message.
+- Switch between Girl Theme and Boy Theme.
+- Remember your selected theme even after refreshing the page.
+- Show success and error messages.
+- Works on both laptops and mobile phones.
 
-## Folder structure
-```
+## Technologies Used
+
+- **Python** – Backend programming
+- **Flask** – Web application framework
+- **SQLite** – Stores saved notes
+- **HTML** – Creates the webpage
+- **CSS** – Designs the webpage
+- **JavaScript** – Makes the application interactive
+- **Fetch API** – Sends and receives data without refreshing the page
+
+## Project Folder Structure
+
+```text
 quick-note-app/
-├── app.py             Flask backend and database
-├── test_app.py        Automated API tests
+│
+├── app.py
+├── test_app.py
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
-├── screenshots/       girl.png and boy.png
+│
+├── screenshots/
+│   ├── girl.png
+│   └── boy.png
+│
 └── static/
     ├── index.html
     ├── style.css
     ├── app.js
-    ├── assets/        cropped stickers (girl/ and boy/)
-    └── fonts/         Caveat and Nunito (license included)
+    │
+    ├── assets/
+    │   ├── girl/
+    │   └── boy/
+    │
+    └── fonts/
 ```
-`notes.db` is created automatically and is not committed.
 
-## Installation
-Needs Python 3.9 or newer. Run these inside the project folder.
+## How to Install and Run
+
+Follow these simple steps to run the project on your computer.
+
+**Step 1: Create a virtual environment**
 
 ```bash
 python -m venv venv
 ```
-Activate it:
-- Windows (PowerShell): `venv\Scripts\Activate.ps1`
-- Windows (Command Prompt): `venv\Scripts\activate.bat`
-- macOS / Linux: `source venv/bin/activate` (use `python3` above if `python` is not found)
+
+**Step 2: Activate the virtual environment**
+
+For Windows (Git Bash):
+
+```bash
+source venv/Scripts/activate
+```
+
+For Windows (PowerShell):
+
+```powershell
+venv\Scripts\Activate.ps1
+```
+
+For macOS or Linux:
+
+```bash
+source venv/bin/activate
+```
+
+**Step 3: Install the required packages**
 
 ```bash
 pip install -r requirements.txt
+```
+
+**Step 4: Start the application**
+
+```bash
 python app.py
 ```
-Open http://127.0.0.1:5000 in your browser. Press `Ctrl+C` to stop.
 
-## API routes
-| Method | Route | Description | Success | Errors |
-|---|---|---|---|---|
-| GET | `/notes` | All notes, newest first | 200, list of notes | 500 |
-| DELETE | `/notes/<id>` | Delete one note | 200 | 404, 500 |
-| POST | `/notes` | Save `{"text": "Buy milk"}` | 201, saved note | 400, 500 |
+**Step 5: Open the application**
 
-A note looks like `{"id": 1, "text": "Buy milk", "created_at": "2026-01-01T10:00:00+00:00"}` (time in UTC). Errors look like `{"error": "message"}`.
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+Your Quick Note application is now ready to use!
+
+To stop the application, press `Ctrl + C` in the terminal.
+
+## API Routes
+
+The application uses these three API routes:
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/notes` | View all saved notes |
+| POST | `/notes` | Save a new note |
+| DELETE | `/notes/<id>` | Delete a selected note |
+
+## Database
+
+The application uses SQLite to store notes.
+
+Each note contains:
+- ID – Unique number for each note.
+- Text – The content of the note.
+- Created At – The date and time when the note was saved.
+
+The database file `notes.db` is created automatically when the application runs. It is not uploaded to GitHub.
 
 ## Testing
-Automated:
-```bash
-python -m unittest -v
-```
-Manual:
-1. Save one note, then several. The newest should be on top.
-2. Try an empty note and a spaces-only note. Both should show an error.
-3. Switch themes: the same notes stay, and the choice survives a refresh.
-4. Restart the server and reload the page. Notes should still be there.
-5. In browser developer tools, turn on device view and check a phone size.
 
-## Screenshot
+The project includes automated tests to check whether the application works correctly.
+
+Run the tests using:
+
+```bash
+python -m pytest -v
+```
+
+The tests check:
+- Whether notes can be saved.
+- Whether the newest notes appear first.
+- Whether empty notes are rejected.
+- Whether delete functionality works.
+- Whether database errors are handled correctly.
+
+## Screenshots
+
+### Girl Theme 🎀
+
 ![Girl Theme](screenshots/girl.png)
+
+### Boy Theme 🏎️
+
 ![Boy Theme](screenshots/boy.png)
+
+---
+
+**Thank you for visiting My Little Notes! ♡**
