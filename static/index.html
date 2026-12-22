@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" class="girl-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Little Notes ♡</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script>
+    // Apply the saved theme before the page is drawn, so it does not flash.
+    try {
+      if (localStorage.getItem("theme") === "boy") document.documentElement.className = "boy-theme";
+    } catch {}
+  </script>
+</head>
+<body>
+  <nav class="switcher" aria-label="Choose a theme">
+    <button type="button" data-theme="girl">🌷 Girl Theme</button>
+    <button type="button" data-theme="boy">🏎️ Boy Theme</button>
+  </nav>
+  <main>
+    <header>
+      <img class="girl-only side" src="/static/assets/girl/bunny.png" alt=""><img class="boy-only side" src="/static/assets/boy/teddy-bear.png" alt="">
+      <div>
+        <h1>My Little Notes ♡</h1>
+        <p>A little space for all your thoughts...</p>
+      </div>
+      <img class="girl-only side" src="/static/assets/girl/notebook.png" alt=""><img class="boy-only side" src="/static/assets/boy/blue-car.png" alt="">
+    </header>
+    <div class="strip" aria-hidden="true"><img class="girl-only small" src="/static/assets/girl/stem.png" alt=""><img class="girl-only tiny" src="/static/assets/girl/hearts.png" alt=""><img class="girl-only small" src="/static/assets/girl/bows.png" alt=""><img class="girl-only tiny" src="/static/assets/girl/hearts.png" alt=""><img class="girl-only small" src="/static/assets/girl/stem.png" alt=""><img class="boy-only small" src="/static/assets/boy/traffic-light.png" alt=""><img class="boy-only small" src="/static/assets/boy/racing-flags.png" alt=""><img class="boy-only medium" src="/static/assets/boy/finish-line.png" alt=""><img class="boy-only small" src="/static/assets/boy/trophy.png" alt=""><img class="boy-only small" src="/static/assets/boy/speedometer.png" alt=""></div>
+
+    <form id="note-form">
+      <label for="note-text">Write a Note ♡</label>
+      <textarea id="note-text" rows="5" placeholder="Write your thoughts here... ♡"></textarea>
+      <div class="form-footer">
+        <img class="girl-only small" src="/static/assets/girl/flowers.png" alt=""><img class="boy-only small" src="/static/assets/boy/steering-wheel.png" alt="">
+        <p id="message" role="status"></p>
+        <button type="submit" id="save-button">Save Note ♡</button>
+      </div>
+    </form>
+
+    <section aria-labelledby="saved-heading">
+      <h2 id="saved-heading">My Little Memories ✿</h2>
+      <div id="empty-state" hidden>
+        <img class="girl-only hero" src="/static/assets/girl/sleeping-cat.png" alt="A sleeping cat"><img class="boy-only hero" src="/static/assets/boy/teddy-bear.png" alt="A teddy bear with a racing flag">
+        <h3>No notes yet!</h3>
+        <p>Start writing your little thoughts ♡</p>
+      </div>
+      <ul id="notes-list"></ul>
+    </section>
+
+    <div class="strip" aria-hidden="true"><img class="girl-only medium" src="/static/assets/girl/flower-jar.png" alt=""><img class="girl-only medium" src="/static/assets/girl/sleeping-cat.png" alt=""><img class="boy-only small" src="/static/assets/boy/controller.png" alt=""><img class="boy-only medium" src="/static/assets/boy/red-car.png" alt=""><img class="boy-only small" src="/static/assets/boy/road-sign.png" alt=""><img class="boy-only small" src="/static/assets/boy/stars.png" alt=""></div>
+    <div class="road" aria-hidden="true"><img class="boy-only wide" src="/static/assets/boy/road.png" alt=""></div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+/* Fonts are stored in the project, so they also work offline. */
+@font-face { font-family: "Caveat"; font-weight: 700; font-display: swap; src: url("fonts/caveat-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 400; font-display: swap; src: url("fonts/nunito-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; font-display: swap; src: url("fonts/nunito-latin-700-normal.woff2") format("woff2"); }
+
+:root, .girl-theme {
+  --background: linear-gradient(160deg, #f8dce8, #e8e0f5 55%, #fbe5d6);
+  --primary: #b9a5d6; --card: #fffdf9; --text: #68445f; --edge: #b9a5d6; --on-primary: #3d2437;
+  --heading: "Caveat", cursive; --border: 2px dashed var(--edge); --radius: 24px;
+  --shadow: 0 8px 24px rgba(104, 68, 95, 0.15);
+  --c0: #f8dce8; --c1: #e8e0f5; --c2: #fffdf9; --c3: #fbe5d6;
+}
+.boy-theme {
+  --background: linear-gradient(180deg, #a9d0ff, #dcebff 45%, #ddf3e8);
+  --primary: #ffd66b; --card: #fff; --text: #334b85; --edge: #334b85; --on-primary: #24365f;
+  --heading: "Nunito", sans-serif; --border: 4px solid var(--edge); --radius: 12px;
+  --shadow: 6px 6px 0 #334b85;
+  --c0: #fff; --c1: #dcebff; --c2: #ddf3e8; --c3: #e8edf5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; padding: 1rem; background: var(--background); color: var(--text); font: 1rem/1.6 "Nunito", system-ui, sans-serif; }
+main { max-width: 46rem; margin: 0 auto; }
+.girl-theme .boy-only, .boy-theme .girl-only { display: none !important; }
+
+.switcher { display: flex; justify-content: flex-end; gap: 0.5rem; margin-bottom: 1rem; }
+button { border: 2px solid var(--edge); border-radius: 999px; background: var(--card); color: var(--text); font: 700 0.95rem "Nunito", sans-serif; padding: 0.45rem 1rem; cursor: pointer; transition: transform 0.2s; }
+button:hover { transform: translateY(-2px); }
+button:disabled { opacity: 0.6; cursor: wait; }
+.switcher button[aria-pressed="true"], #save-button { background: var(--primary); color: var(--on-primary); }
+.switcher button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--edge); }
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+img { object-fit: contain; max-width: 100%; height: auto; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; text-align: center; }
+header div { flex: 1; }
+header p { margin: 0; font-weight: 700; }
+.side { width: 130px; }
+.tiny { width: 34px; }
+.small { width: 80px; }
+.medium { width: 170px; }
+.wide { width: 100%; }
+.strip { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 1.25rem; margin: 1.25rem 0; }
+
+h1, h2, h3, label { font-family: var(--heading); line-height: 1.2; }
+h1 { margin: 0 0 0.25rem; font-size: 3rem; }
+h2 { margin: 2.5rem 0 1rem; font-size: 2rem; text-align: center; }
+.boy-theme :is(h1, h2, label) { font-style: italic; text-transform: uppercase; }
+.boy-theme h1 { font-size: 2.4rem; text-shadow: 3px 3px 0 #ffd66b; }
+.boy-theme h2 { font-size: 1.5rem; }
+
+form, #empty-state { background: var(--card); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.25rem; }
+.boy-theme form { border-top: 16px solid; border-image: repeating-linear-gradient(90deg, #334b85 0 16px, #fff 16px 32px) 16 4 4; }
+label { display: block; margin-bottom: 0.5rem; font-size: 1.7rem; font-weight: 700; }
+.boy-theme label { font-size: 1.25rem; }
+textarea { display: block; width: 100%; padding: 0 1rem; border: 2px solid var(--edge); border-radius: var(--radius); color: inherit; font: inherit; line-height: 32px; resize: vertical;
+  background: repeating-linear-gradient(transparent 0 31px, rgba(150, 130, 190, 0.25) 31px 32px) local var(--card); }
+textarea::placeholder { color: var(--text); opacity: 0.8; }
+.form-footer { display: flex; align-items: center; gap: 1rem; margin-top: 0.75rem; }
+#message { flex: 1; margin: 0; font-weight: 700; }
+#message.success { color: #2f6b45; }
+#message.error { color: #a32448; }
+
+#empty-state { text-align: center; }
+#empty-state h3 { margin: 0.5rem 0 0; font-size: 1.8rem; }
+#empty-state p { margin: 0; }
+.hero { width: 220px; }
+
+#notes-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1.5rem; }
+.note { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.5rem 1.25rem 1rem; border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.color-0 { background: var(--c0); }
+.color-1 { background: var(--c1); }
+.color-2 { background: var(--c2); }
+.color-3 { background: var(--c3); }
+.note p { margin: 0; flex: 1; white-space: pre-wrap; overflow-wrap: anywhere; }
+.note time { font-size: 0.85rem; }
+.delete { align-self: flex-end; font-size: 0.8rem; padding: 0.2rem 0.8rem; }
+.girl-theme .note::before { content: ""; position: absolute; top: -18px; left: 50%; width: 50px; height: 34px; margin-left: -25px; background: url("assets/girl/bows.png") center / contain no-repeat; }
+.boy-theme .note::before { content: "🏁 LAP " attr(data-id); align-self: flex-start; background: #ffd66b; border-radius: 6px; padding: 0 0.6rem; font-size: 0.8rem; font-weight: 700; }
+
+@media (max-width: 600px) {
+  .switcher { justify-content: center; flex-wrap: wrap; }
+  .side { width: 64px; }
+  h1 { font-size: 2.2rem; }
+  .boy-theme h1 { font-size: 1.5rem; }
+  .strip { gap: 0.6rem; }
+  .medium { width: 120px; }
+  .small { width: 56px; }
+  .form-footer { flex-wrap: wrap; justify-content: center; text-align: center; }
+  #message { flex-basis: 100%; order: -1; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.strip img { max-height: 110px; }
